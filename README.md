@@ -14,7 +14,7 @@ Deux socles, un par format de cours :
 - Limite la largeur du cours et des textes, pour des lignes lisibles.
 - Hiérarchise les titres : cours, section, sous-section, activité.
 - Numérote les titres de bloc avec une pastille (`<p class="titre-bloc">Titre</p>`).
-- Socle Tuiles : présente un lien en cartouche, boîte bordée avec un petit carré de couleur (`<a class="cartouche" href="…">Texte</a>`, couleur du carré réglable avec `--cartouche-carre`).
+- Socle Tuiles : présente un lien en « chip », boîte bordée avec un petit carré de couleur (`<a class="chip-ressource" href="…">Texte</a>`, couleur du carré réglable avec `--chip-carre`).
 - Adoucit les couleurs du texte et resserre les espacements.
 - Remplace les icônes d'activité colorées par des icônes au trait gris.
 - Adapte les titres et les sous-sections sur téléphone.
