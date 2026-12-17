@@ -1,9 +1,9 @@
-/* Socle pour les cours au format Tuiles : cours Madoc de Wilfrid Cariou (parties 0 à 9). Version du 17/12/2026 (c : titres numérotés simplifiés), issue du socle du 28/11/2026 (version b : classe titre-bloc).
+/* Socle pour les cours au format Tuiles : cours Madoc de Wilfrid Cariou (parties 0 à 10). Version du 17/12/2026 (d : cartouches de lien ; c : titres numérotés simplifiés), issue du socle du 28/11/2026 (version b : classe titre-bloc).
    Largeur du cours : variable --largeur-cours, 1100 px par défaut (grille de tuiles plus large que le format classique).
    Chaque cours l'appelle en première ligne de son bloc CSS, puis redéfinit ses réglages (:root) et ajoute ses règles propres. */
 
 /* ===== 0. Réglages du socle (valeurs par défaut ; chaque cours les redéfinit dans sa dernière partie) ===== */
-:root{--largeur-cours:1100px;--cours-accent:#3452ff;--cours-accent-texte:#2438c4;--titre-section:1.5rem;--titre-section-mobile:1.3125rem;--poids-section:700;--titre-sous-section:1.125rem;--titre-sous-section-mobile:1rem;--couleur-sous-section:#333}
+:root{--largeur-cours:1100px;--cours-accent:#3452ff;--cours-accent-texte:#2438c4;--titre-section:1.5rem;--titre-section-mobile:1.3125rem;--poids-section:700;--titre-sous-section:1.125rem;--titre-sous-section-mobile:1rem;--couleur-sous-section:#333;--cartouche-carre:var(--cours-accent)}
 
 /* ===== 1. Largeur et confort de lecture ===== */
 body.path-course-view #page.drawers .main-inner,body.path-course-view #topofscroll{max-width:var(--largeur-cours) !important;margin-left:auto !important;margin-right:auto !important}
@@ -90,3 +90,11 @@ body,.course-content,.course-content .modtype_label .no-overflow{color:#333}
 .activityiconcontainer:has(img[src*="/forum/"]){--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27currentColor%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%22M16%2010a2%202%200%200%201-2%202H6.828a2%202%200%200%200-1.414.586l-2.202%202.202A.71.71%200%200%201%202%2014.286V4a2%202%200%200%201%202-2h10a2%202%200%200%201%202%202zm4-1a2%202%200%200%201%202%202v10.286a.71.71%200%200%201-1.212.502l-2.202-2.202A2%202%200%200%200%2017.172%2019H10a2%202%200%200%201-2-2v-1%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
 .activityiconcontainer:has(img[src*="/choicegroup/"]){--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27currentColor%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%22M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2M16%203.128a4%204%200%200%201%200%207.744M22%2021v-2a4%204%200%200%200-3-3.87%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
 .modtype_ubicast .activityiconcontainer{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cg%20fill%3D'none'%20stroke%3D'currentColor'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%20stroke-width%3D'2'%3E%3Crect%20width%3D'20'%20height%3D'16'%20x%3D'2'%20y%3D'4'%20rx%3D'2'%2F%3E%3Cpath%20d%3D'M10%209.5v5l4.5-2.5z'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+
+/* ===== 10. Cartouches de lien. Dans une zone de texte, écrire : <p><a class="cartouche" href="…">Fiche · Les données vectorielles</a></p>
+   Une boîte bordée, avec un petit carré de couleur devant le texte. Seule la couleur du carré se règle, avec --cartouche-carre
+   (par défaut, la couleur du cours). La classe marche aussi sans lien : <span class="cartouche">…</span>. ===== */
+.cartouche{display:inline-flex;align-items:center;gap:7px;border:1px solid #dde1e0;border-radius:7px;padding:2px 10px;line-height:1.5;color:#1c1c1c}
+.cartouche::before{content:"";flex:none;width:7px;height:7px;border-radius:2px;background:var(--cartouche-carre)}
+.no-overflow a.cartouche,.no-overflow a.cartouche:hover{color:#1c1c1c !important;text-decoration:none !important}
+.no-overflow a.cartouche:hover{border-color:var(--cartouche-carre)}
