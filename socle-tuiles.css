@@ -1,4 +1,4 @@
-/* Socle pour les cours au format Tuiles : cours Madoc de Wilfrid Cariou (parties 0 à 9). Version du 17/12/2026, issue du socle du 28/11/2026 (version b : classe titre-bloc).
+/* Socle pour les cours au format Tuiles : cours Madoc de Wilfrid Cariou (parties 0 à 9). Version du 17/12/2026 (c : titres numérotés simplifiés), issue du socle du 28/11/2026 (version b : classe titre-bloc).
    Largeur du cours : variable --largeur-cours, 1100 px par défaut (grille de tuiles plus large que le format classique).
    Chaque cours l'appelle en première ligne de son bloc CSS, puis redéfinit ses réglages (:root) et ajoute ses règles propres. */
 
@@ -22,14 +22,12 @@ body.path-course-view #page.drawers .main-inner,body.path-course-view #topofscro
 :is(.path-mod-page,.path-mod-book) #region-main .no-overflow h2{font-size:1.25rem !important}
 :is(.path-mod-page,.path-mod-book) #region-main .no-overflow :is(h3,h4){font-size:1.0625rem !important;line-height:1.4 !important}
 
-/* ===== 3. Titres de bloc numérotés : <p class="titre-bloc">Titre</p>. Pastille ronde numérotée toute seule, à partir de 1 dans chaque section ou sous-section.
-   Ancien format encore reconnu le temps de la transition : paragraphe avec style="border-left:4px solid…" et ① en premier caractère (caché). ===== */
-li.course-section{counter-reset:etape 0}
-.titre-bloc{margin:0}
-:is(.titre-bloc,p[style*="border-left:4px solid"]){position:relative;min-height:1.5rem;border-left:0 !important;padding-left:1.85rem !important;font-size:1rem !important;line-height:1.3 !important;font-weight:600 !important;color:var(--cours-accent-texte) !important}
-p[style*="border-left:4px solid"]::first-letter{font-size:0 !important}
-:is(.titre-bloc,p[style*="border-left:4px solid"])::before{counter-increment:etape 1;content:counter(etape);position:absolute;left:0;top:.12em;width:1.25rem;height:1.25rem;border-radius:50%;background:var(--cours-accent) !important;color:#fff;font:600 .72rem/1.25rem system-ui,sans-serif;text-align:center}
-li.activity.modtype_label:has(:is(.titre-bloc,p[style*="border-left:4px solid"])) + li.activity,li.activity.modtype_label:has(:is(.titre-bloc,p[style*="border-left:4px solid"])):first-child{border-top:0 !important}
+/* ===== 3. Titres numérotés. Dans une zone de texte, écrire : <p class="titre-bloc">Titre</p>
+   Le numéro est ajouté tout seul et repart de 1 dans chaque section ou sous-section. Seule la couleur se règle, avec --cours-accent. ===== */
+li.course-section{counter-reset:etape}
+.titre-bloc{counter-increment:etape;display:flex;align-items:center;gap:.6rem;margin:0 0 0 .75rem;font-size:1rem;line-height:1.3;font-weight:600;color:#1c1c1c}
+.titre-bloc::before{content:counter(etape);flex:none;display:grid;place-items:center;width:1.25rem;height:1.25rem;border-radius:50%;background:var(--cours-accent);color:#fff;font:600 .72rem/1 system-ui,sans-serif}
+li.activity.modtype_label:has(.titre-bloc) + li.activity,li.activity.modtype_label:has(.titre-bloc):first-child{border-top:0 !important}
 
 /* ===== 4. Couleurs du texte (pas de noir pur) ===== */
 body,.course-content,.course-content .modtype_label .no-overflow{color:#333}
@@ -44,9 +42,9 @@ body,.course-content,.course-content .modtype_label .no-overflow{color:#333}
 
 /* ===== 6. Espacements ===== */
 .course-content li.activity .activity-item{padding-top:.4rem !important;padding-bottom:.4rem !important}
-.course-content li.activity.modtype_label:has(:is(.titre-bloc,p[style*="border-left:4px solid"])) .activity-item{padding-top:.9rem !important;padding-bottom:.1rem !important}
-.course-content li.activity.modtype_label:is(:has(:is(.titre-bloc,p[style*="border-left:4px solid"])),:has(a[href*="message/index.php"])) .activity-altcontent{margin-top:0 !important}
-.course-content li.activity:not(.modtype_label) + li.activity.modtype_label:not(:has(:is(.titre-bloc,p[style*="border-left:4px solid"]))) .activity-item{padding-top:.2rem !important}
+.course-content li.activity.modtype_label:has(.titre-bloc) .activity-item{padding-top:.9rem !important;padding-bottom:.1rem !important}
+.course-content li.activity.modtype_label:is(:has(.titre-bloc),:has(a[href*="message/index.php"])) .activity-altcontent{margin-top:0 !important}
+.course-content li.activity:not(.modtype_label) + li.activity.modtype_label:not(:has(.titre-bloc)) .activity-item{padding-top:.2rem !important}
 .course-content li.activity.modtype_label:has(a[href*="message/index.php"]) .activity-item{padding-top:0 !important;padding-bottom:.3rem !important}
 
 /* ===== 7. Mobile : titres plus petits, sous-sections compactes ===== */
@@ -54,9 +52,9 @@ body,.course-content,.course-content .modtype_label .no-overflow{color:#333}
   #page-header h1,.page-header-headings h1{font-size:1.5rem !important}
   .course-section h3.sectionname,.course-section h3.sectionname a{font-size:var(--titre-section-mobile) !important}
   .course-section h4.sectionname,.course-section h4.sectionname a{font-size:var(--titre-sous-section-mobile) !important}
-  :is(.titre-bloc,p[style*="border-left:4px solid"]){min-height:1.15rem;margin:.55rem 0 .2rem !important;padding-left:1.55rem !important}
-  :is(.titre-bloc,p[style*="border-left:4px solid"])::before{width:1.1rem;height:1.1rem;font:500 .68rem/1.1rem system-ui,sans-serif}
-  li.activity.modtype_label:has(:is(.titre-bloc,p[style*="border-left:4px solid"])){padding-top:.15rem !important;padding-bottom:0 !important}
+  .titre-bloc{margin:.55rem 0 .2rem .5rem}
+  .titre-bloc::before{width:1.1rem;height:1.1rem;font-size:.68rem}
+  li.activity.modtype_label:has(.titre-bloc){padding-top:.15rem !important;padding-bottom:0 !important}
   .course-content li.course-section li.course-section.delegated-section{padding:0 !important;margin:0 !important}
   .course-content li.course-section li.modtype_subsection{padding:0 !important}
   .course-content li.course-section li.modtype_subsection > .activity-item{padding:0 !important;margin:6px 0 !important}
