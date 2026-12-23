@@ -17,6 +17,7 @@ Deux socles, un par format de cours :
 - Socle Tuiles : présente un lien en « chip », boîte bordée avec un petit carré de couleur (`<a class="chip-ressource" href="…">Texte</a>`, couleur du carré réglable avec `--chip-carre`).
 - Adoucit les couleurs du texte et resserre les espacements.
 - Remplace les icônes d'activité colorées par des icônes au trait gris.
+- Socle Tuiles : donne un curseur aux tests dont le nom commence par « QGIS » ou « Activité » ; les autres tests gardent la liste cochée.
 - Adapte les titres et les sous-sections sur téléphone.
 
 ## Utilisation
